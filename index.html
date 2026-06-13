@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D. Dhanusree — AI & Data Science Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand:   #F5EFE6;
+      --linen:  #EDE4D6;
+      --clay:   #C4845A;
+      --ember:  #A35C32;
+      --slate:  #3A3530;
+      --fog:    #8A7F76;
+      --white:  #FDFAF6;
+      --serif:  'Lora', Georgia, serif;
+      --sans:   'Inter', system-ui, sans-serif;
+      --max:    880px;
+      --gap:    clamp(3rem, 8vw, 5.5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--sand);
+      color: var(--slate);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem clamp(1.5rem, 5vw, 3rem);
+      background: rgba(245,239,230,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(196,132,90,0.15);
+    }
+    .nav-name {
+      font-family: var(--serif); font-size: 1rem; font-weight: 600;
+      color: var(--slate); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--fog); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--clay); }
+    @media (max-width: 560px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.7rem; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100svh;
+      display: flex; align-items: center;
+      padding: 8rem clamp(1.5rem, 5vw, 3rem) 5rem;
+      max-width: var(--max); margin: 0 auto;
+      position: relative;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--clay); margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 600; line-height: 1.15;
+      color: var(--slate); margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: italic; color: var(--clay); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--fog);
+      max-width: 520px; margin-bottom: 1rem; line-height: 1.75;
+    }
+    .hero-contact-line {
+      font-size: 0.85rem; color: var(--fog); margin-bottom: 2.2rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+    }
+    .hero-contact-line a { color: var(--clay); text-decoration: none; }
+    .hero-contact-line a:hover { text-decoration: underline; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.7rem;
+      background: var(--clay); color: var(--white);
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: var(--ember); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--clay);
+      border: 1.5px solid var(--clay); margin-left: 1rem;
+    }
+    .btn-ghost:hover { background: var(--clay); color: var(--white); }
+
+    /* Glyph */
+    .hero-glyph {
+      position: absolute; top: 14vh; right: clamp(1rem, 5vw, 6rem);
+      width: 230px; height: 230px; opacity: 0.11; pointer-events: none;
+    }
+    @media (max-width: 640px) { .hero-glyph { display: none; } }
+
+    /* ── Sections ── */
+    section {
+      max-width: var(--max); margin: 0 auto;
+      padding: var(--gap) clamp(1.5rem, 5vw, 3rem);
+    }
+    .section-label {
+      font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--clay); margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 600; color: var(--slate);
+      margin-bottom: 1.8rem; line-height: 1.25;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, var(--clay), transparent);
+      margin-bottom: var(--gap); opacity: 0.3;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 3rem; align-items: start;
+    }
+    @media (max-width: 580px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid rgba(196,132,90,0.12);
+      border-radius: 3px; padding: 1.8rem;
+    }
+    .about-card-name {
+      font-family: var(--serif); font-size: 1.3rem;
+      font-weight: 600; color: var(--slate); margin-bottom: 0.3rem;
+    }
+    .about-card-role {
+      font-size: 0.8rem; color: var(--clay);
+      font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .about-card-detail {
+      font-size: 0.86rem; color: var(--fog);
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .about-card-detail svg { width:14px; height:14px; flex-shrink:0; color: var(--clay); }
+    .about-divider { height:1px; background: rgba(196,132,90,0.15); margin: 1.2rem 0; }
+    .about-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--clay); background: rgba(196,132,90,0.1);
+      padding: 0.25rem 0.6rem; border-radius: 2px; margin: 0.2rem 0.2rem 0 0;
+    }
+
+    .about-text p { color: var(--fog); margin-bottom: 1rem; }
+
+    /* ── Skills ── */
+    #skills { background: var(--linen); border-radius: 4px; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--sand);
+      border: 1px solid rgba(196,132,90,0.15);
+      border-radius: 3px; padding: 1.3rem 1.1rem;
+    }
+    .skill-card-title {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--clay); margin-bottom: 0.8rem;
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: 0.88rem; color: var(--slate);
+      padding: 0.28rem 0;
+      border-bottom: 1px solid rgba(196,132,90,0.08);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-list li:last-child { border-bottom: none; }
+    .skill-list li::before {
+      content:''; width:5px; height:5px; border-radius:50%;
+      background: var(--clay); opacity:0.5; flex-shrink:0;
+    }
+
+    /* ── Projects ── */
+    .projects-list { display: flex; flex-direction: column; gap: 1.6rem; }
+    .project-card {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 1.2rem 1.8rem; padding: 1.8rem;
+      background: var(--white);
+      border: 1px solid rgba(196,132,90,0.12);
+      border-radius: 3px;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .project-card:hover {
+      box-shadow: 0 6px 28px rgba(58,53,48,0.08);
+      transform: translateY(-2px);
+    }
+    .project-num {
+      font-family: var(--serif); font-size: 1.3rem;
+      font-style: italic; color: var(--clay); opacity: 0.45;
+      line-height: 1; padding-top: 0.2rem; min-width: 1.8rem;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--clay);
+      background: rgba(196,132,90,0.1);
+      padding: 0.18rem 0.55rem; border-radius: 2px;
+    }
+    .project-title {
+      font-family: var(--serif); font-size: 1.05rem;
+      font-weight: 600; color: var(--slate); margin-bottom: 0.4rem;
+    }
+    .project-desc { font-size: 0.88rem; color: var(--fog); line-height: 1.65; }
+    @media (max-width: 480px) {
+      .project-card { grid-template-columns: 1fr; gap: 0.6rem; }
+    }
+
+    /* ── Experience ── */
+    .exp-list { display: flex; flex-direction: column; gap: 1.4rem; }
+    .exp-card {
+      padding: 1.6rem; background: var(--white);
+      border: 1px solid rgba(196,132,90,0.12); border-radius: 3px;
+      display: grid; grid-template-columns: 3fr 1fr; gap: 0.5rem 1rem;
+      align-items: start;
+    }
+    @media (max-width: 480px) { .exp-card { grid-template-columns: 1fr; } }
+    .exp-org { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--slate); }
+    .exp-role { font-size: 0.85rem; color: var(--clay); font-weight: 500; margin-top: 0.2rem; }
+    .exp-duration {
+      font-size: 0.78rem; color: var(--fog); font-weight: 400;
+      letter-spacing: 0.04em; text-align: right;
+    }
+    @media (max-width: 480px) { .exp-duration { text-align: left; } }
+    .exp-desc { font-size: 0.88rem; color: var(--fog); margin-top: 0.7rem; grid-column: 1 / -1; }
+
+    /* ── Achievements ── */
+    #achievements { background: var(--linen); border-radius: 4px; }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.2rem; }
+    .ach-card {
+      background: var(--sand);
+      border: 1px solid rgba(196,132,90,0.15); border-radius: 3px;
+      padding: 1.3rem 1.1rem; display: flex; gap: 0.9rem; align-items: flex-start;
+    }
+    .ach-icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+    .ach-title { font-size: 0.9rem; font-weight: 500; color: var(--slate); margin-bottom: 0.2rem; }
+    .ach-detail { font-size: 0.8rem; color: var(--fog); }
+
+    /* ── Contact ── */
+    #contact { text-align: center; }
+    .contact-inner { max-width: 480px; margin: 0 auto; }
+    .contact-inner p { color: var(--fog); margin-bottom: 2rem; }
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--fog);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--clay); }
+    .contact-link svg { width:15px; height:15px; }
+
+    footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.78rem; color: var(--fog); opacity: 0.7; letter-spacing: 0.04em;
+    }
+
+    /* ── Fade-in ── */
+    .fade-in { opacity:0; transform:translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity:1; transform:none; transition:none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-name">D. Dhanusree</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Glyph -->
+<svg class="hero-glyph" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="130" cy="130" r="90" stroke="#C4845A" stroke-width="1.5"/>
+  <circle cx="130" cy="130" r="55" stroke="#C4845A" stroke-width="1"/>
+  <circle cx="130" cy="130" r="22" fill="#C4845A" opacity="0.4"/>
+  <line x1="130" y1="40" x2="130" y2="75" stroke="#C4845A" stroke-width="1.5"/>
+  <line x1="130" y1="185" x2="130" y2="220" stroke="#C4845A" stroke-width="1.5"/>
+  <line x1="40" y1="130" x2="75" y2="130" stroke="#C4845A" stroke-width="1.5"/>
+  <line x1="185" y1="130" x2="220" y2="130" stroke="#C4845A" stroke-width="1.5"/>
+  <line x1="66" y1="66" x2="91" y2="91" stroke="#C4845A" stroke-width="1"/>
+  <line x1="169" y1="169" x2="194" y2="194" stroke="#C4845A" stroke-width="1"/>
+  <line x1="194" y1="66" x2="169" y2="91" stroke="#C4845A" stroke-width="1"/>
+  <line x1="66" y1="194" x2="91" y2="169" stroke="#C4845A" stroke-width="1"/>
+  <circle cx="130" cy="40" r="4" fill="#C4845A"/>
+  <circle cx="130" cy="220" r="4" fill="#C4845A"/>
+  <circle cx="40" cy="130" r="4" fill="#C4845A"/>
+  <circle cx="220" cy="130" r="4" fill="#C4845A"/>
+</svg>
+
+<!-- Hero -->
+<div id="hero" class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">B.Tech — Artificial Intelligence & Data Science</span>
+    <h1>Hi, I'm Dhanusree — <em>building intelligent systems</em> that matter.</h1>
+    <p class="hero-sub">AI & Data Science student at Loyola Institute of Technology, passionate about IoT, machine learning, and using technology to solve real-world problems.</p>
+    <div class="hero-contact-line">
+      <span>📍 Kanchipuram, Tamil Nadu</span>
+      <span>📞 <a href="tel:9566520567">9566520567</a></span>
+      <span>✉️ <a href="mailto:dhanusreedillibabu16@gmail.com">dhanusreedillibabu16@gmail.com</a></span>
+    </div>
+    <a href="#projects" class="btn">View My Projects</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="divider"></div>
+  <p class="section-label fade-in">About Me</p>
+  <div class="about-grid">
+    <div class="about-card fade-in">
+      <p class="about-card-name">D. Dhanusree</p>
+      <p class="about-card-role">AI & Data Science Student</p>
+      <p class="about-card-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        9566520567
+      </p>
+      <p class="about-card-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        dhanusreedillibabu16@gmail.com
+      </p>
+      <p class="about-card-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Kanchipuram, Tamil Nadu
+      </p>
+      <div class="about-divider"></div>
+      <p style="font-size:0.76rem;color:var(--fog);margin-bottom:0.5rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">Soft Skills</p>
+      <span class="about-badge">Communication</span>
+      <span class="about-badge">Leadership</span>
+      <span class="about-badge">Problem Solving</span>
+      <span class="about-badge">Critical Thinking</span>
+      <span class="about-badge">Adaptability</span>
+      <span class="about-badge">Research Mindset</span>
+      <div class="about-divider"></div>
+      <p style="font-size:0.76rem;color:var(--fog);margin-bottom:0.5rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">Languages</p>
+      <span class="about-badge">Tamil</span>
+      <span class="about-badge">English</span>
+    </div>
+    <div class="about-text fade-in">
+      <h2>Curious about AI, serious about impact.</h2>
+      <p>I'm a third-year B.Tech student specialising in Artificial Intelligence and Data Science at Loyola Institute of Technology, currently maintaining a CGPA of 8.4/10 (expected graduation: 2027).</p>
+      <p>My journey spans building IoT-integrated AI safety systems, working with Graph Neural Networks for ecological monitoring, and tackling real-world problems like fraud call detection for elderly citizens. I love projects where data meets purpose.</p>
+      <p>Beyond academics, I've competed in Smart India Hackathon, presented at conferences at Anna University and Xavier University, and completed industrial internships at KIML and Foxconn — where I got hands-on with supply chain analytics and industry workflows.</p>
+      <p>I'm actively looking for internship and entry-level opportunities where I can grow fast, contribute meaningfully, and keep building things that matter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <p class="section-label fade-in">Technical Skills</p>
+  <h2 class="fade-in">What I work with</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <p class="skill-card-title">Programming</p>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>Java</li>
+        <li>C</li>
+        <li>JavaScript</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <p class="skill-card-title">Web & Markup</p>
+      <ul class="skill-list">
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <p class="skill-card-title">Data & Analytics</p>
+      <ul class="skill-list">
+        <li>SQL</li>
+        <li>Excel</li>
+        <li>Power BI</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <p class="skill-card-title">AI & DevOps</p>
+      <ul class="skill-list">
+        <li>AI Fundamentals</li>
+        <li>DevOps Fundamentals</li>
+        <li>Graph Neural Networks</li>
+        <li>IoT Integration</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <p class="section-label fade-in" style="margin-top:2.5rem;">Certifications</p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+    <span class="about-badge fade-in">Full Stack Development</span>
+    <span class="about-badge fade-in">Excel</span>
+    <span class="about-badge fade-in">SQL</span>
+    <span class="about-badge fade-in">Power BI</span>
+    <span class="about-badge fade-in">DevOps</span>
+    <span class="about-badge fade-in">IBM Fundamentals of AI</span>
+    <span class="about-badge fade-in">Python Programming</span>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="divider"></div>
+  <p class="section-label fade-in">Projects</p>
+  <h2 class="fade-in">Things I've built</h2>
+  <div class="projects-list">
+
+    <div class="project-card fade-in">
+      <span class="project-num">1</span>
+      <div>
+        <div class="project-tags">
+          <span class="tag">IoT</span><span class="tag">AI</span><span class="tag">Wearables</span>
+        </div>
+        <p class="project-title">AI-Driven Proactive Personal Safety Monitoring Using IoT Wearable Devices</p>
+        <p class="project-desc">An intelligent safety monitoring system that integrates AI with IoT wearable devices to proactively detect and respond to personal safety threats in real time — combining sensor data, pattern recognition, and alert mechanisms.</p>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-num">2</span>
+      <div>
+        <div class="project-tags">
+          <span class="tag">GNN</span><span class="tag">AI</span><span class="tag">Environment</span>
+        </div>
+        <p class="project-title">AI-Driven Ocean Ecological Monitoring Through Graph Neural Networks</p>
+        <p class="project-desc">Leveraged Graph Neural Networks to analyse and monitor ocean ecological health, processing complex interdependencies between marine species and environmental factors to surface actionable ecological insights.</p>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-num">3</span>
+      <div>
+        <div class="project-tags">
+          <span class="tag">NLP</span><span class="tag">Classification</span><span class="tag">Social Impact</span>
+        </div>
+        <p class="project-title">Spam & Fraud Call Detection for Old Citizens</p>
+        <p class="project-desc">A machine learning solution designed to protect elderly citizens from spam and fraudulent calls. Uses voice and pattern analysis to identify and flag suspicious calls, prioritising accessibility and ease of use for older users.</p>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <span class="project-num">4</span>
+      <div>
+        <div class="project-tags">
+          <span class="tag">Computer Vision</span><span class="tag">Safety</span><span class="tag">AI</span>
+        </div>
+        <p class="project-title">Vision Safe AI – Smart Driver Monitoring for Safe Tomorrow</p>
+        <p class="project-desc">A real-time driver monitoring system using computer vision to detect drowsiness, distraction, and unsafe behaviour behind the wheel — issuing timely alerts to reduce road accidents and improve driving safety.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="divider"></div>
+  <p class="section-label fade-in">Internships</p>
+  <h2 class="fade-in">Industry experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-card fade-in">
+      <div>
+        <p class="exp-org">Foxconn</p>
+        <p class="exp-role">Industrial Data Analytics Intern</p>
+      </div>
+      <p class="exp-duration">1 Month</p>
+      <p class="exp-desc">Worked on industrial data analytics with a focus on supply chain and inventory optimisation — applying data-driven techniques to improve operational efficiency in a large-scale manufacturing environment.</p>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div>
+        <p class="exp-org">KIML</p>
+        <p class="exp-role">Industry Workflow Intern</p>
+      </div>
+      <p class="exp-duration">1 Month</p>
+      <p class="exp-desc">Gained hands-on exposure to real-world industry workflows and software development practices, bridging the gap between academic knowledge and professional engineering environments.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements">
+  <p class="section-label fade-in">Achievements</p>
+  <h2 class="fade-in">Recognition & Events</h2>
+  <div class="ach-grid">
+    <div class="ach-card fade-in">
+      <span class="ach-icon">🏆</span>
+      <div>
+        <p class="ach-title">1st Place — Smart India Hackathon</p>
+        <p class="ach-detail">College level winner at the national-level SIH competition</p>
+      </div>
+    </div>
+    <div class="ach-card fade-in">
+      <span class="ach-icon">⚡</span>
+      <div>
+        <p class="ach-title">Hackathons</p>
+        <p class="ach-detail">Vel Tech & Loyola Institute of Technology</p>
+      </div>
+    </div>
+    <div class="ach-card fade-in">
+      <span class="ach-icon">🎤</span>
+      <div>
+        <p class="ach-title">Conferences</p>
+        <p class="ach-detail">Anna University & Xavier University</p>
+      </div>
+    </div>
+    <div class="ach-card fade-in">
+      <span class="ach-icon">🎓</span>
+      <div>
+        <p class="ach-title">CGPA 8.4 / 10</p>
+        <p class="ach-detail">Loyola Institute of Technology · Expected 2027</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="divider"></div>
+  <p class="section-label fade-in">Contact</p>
+  <div class="contact-inner">
+    <h2 class="fade-in">Let's connect</h2>
+    <p class="fade-in">I'm actively looking for internship and entry-level opportunities in AI and Data Science. If you have a project, role, or just want to talk tech — reach out!</p>
+    <a href="mailto:dhanusreedillibabu16@gmail.com" class="btn fade-in">Send Me an Email →</a>
+    <div class="contact-links fade-in">
+      <a href="tel:9566520567" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        Call
+      </a>
+      <a href="mailto:dhanusreedillibabu16@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 D. Dhanusree · AI & Data Science · Loyola Institute of Technology</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
